@@ -1,0 +1,42 @@
+*.o
+*.so
+*.so.*
+*.obj
+*.lib
+*.dll*
+*.user
+*.sdf
+Debug
+Release
+*.manifest
+*.swp
+*.suo
+x64
+build/
+cmake-build-*/
+*.o
+*.so
+*.dll
+*.dylib
+*.lib
+*.a
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Conan
+conaninfo.txt
+conanbuildinfo.*
+conan_toolchain.cmake
+conan_imports_*
+conan_paths.*
+conanrun.*
+conanenv.*
+
+# 系统文件
+.DS_Store
+Thumbs.db
