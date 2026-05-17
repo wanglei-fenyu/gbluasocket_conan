@@ -22,7 +22,7 @@ class GBLuaSocketConan(ConanFile):
     requires = "lua/5.4.6"
     
     # 生成器
-    generators = "CMakeToolchain", "CMakeDeps", "VirtualRunEnv"
+    generators = ()
     
     # 定义选项
     options = {
