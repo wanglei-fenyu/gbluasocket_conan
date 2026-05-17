@@ -11,8 +11,7 @@ class GBLuaSocketConan(ConanFile):
     
     description = "GB customized LuaSocket - A Lua extension library that provides socket support"
     license = "MIT"
-    homepage = "https://github.com/lunarmodules/luasocket"
-    url = "https://github.com/yourcompany/gbluasocket"
+    url = "https://github.com/wanglei-fenyu/gbluasocket_conan"
     topics = ("lua", "socket", "network", "gb")
     
     # 设置
