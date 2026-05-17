@@ -85,12 +85,18 @@ IF(WIN32)
     TARGET_LINK_LIBRARIES(gbluasocket ws2_32)
 ENDIF()
 
+# 安装库
 install(TARGETS gbluasocket
     LIBRARY DESTINATION lib
     RUNTIME DESTINATION bin
     ARCHIVE DESTINATION lib
 )
 
+# 安装头文件
 install(FILES ${gbluasocket_PUBLIC_HEADERS} DESTINATION include/gbluasocket)
+
+# 安装 socket 模块的 Lua 文件（http.lua, ftp.lua, smtp.lua 等）
 install(FILES ${gbluasocket_RESOURCE_FILES} DESTINATION lua/gb/socket)
+
+# 安装通用模块（ltn12.lua, socket.lua, mime.lua）
 install(FILES ${gbluasocketcommon_RESOURCE_FILES} DESTINATION lua/gb)
