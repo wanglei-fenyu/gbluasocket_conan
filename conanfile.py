@@ -51,14 +51,9 @@ class GBLuaSocketConan(ConanFile):
                  dst=os.path.join(self.package_folder, "bin"),
                  keep_path=False)
             
-            # 重命名
-            old = os.path.join(self.package_folder, "bin", "core.dll")
-            new = os.path.join(self.package_folder, "bin", "gb_core.dll")
-            if os.path.exists(old):
-                os.rename(old, new)
     
     def package_info(self):
-        self.cpp_info.libs = ["gb_core"]
+        self.cpp_info.libs = ["core"]
         self.cpp_info.includedirs = ["include"]
         
         if self.settings.os == "Windows":

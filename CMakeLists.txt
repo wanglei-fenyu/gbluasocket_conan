@@ -13,20 +13,19 @@ add_compile_options(-fPIC)
 # 添加全局宏定义，标识这是 GB 定制版本
 add_compile_definitions(GB_LUASOCKET)
 
-# 关键修改：使用 CMAKE_CURRENT_SOURCE_DIR 而不是 PROJECT_SOURCE_DIR
 IF(WIN32)
-    SET(luasocket_PLATFORM_SPECIFIC
+    SET(gbluasocket_PLATFORM_SPECIFIC
             ${CMAKE_CURRENT_SOURCE_DIR}/src/wsocket.h
             ${CMAKE_CURRENT_SOURCE_DIR}/src/wsocket.c
             )
 ELSEIF(UNIX)
-    SET(luasocket_PLATFORM_SPECIFIC
+    SET(gbluasocket_PLATFORM_SPECIFIC
             ${CMAKE_CURRENT_SOURCE_DIR}/src/usocket.h
             ${CMAKE_CURRENT_SOURCE_DIR}/src/usocket.c
             )
 ENDIF(WIN32)
 
-SET(luasocket_SOCKET
+SET(gbluasocket_SOCKET
         ${CMAKE_CURRENT_SOURCE_DIR}/src/luasocket.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/inet.h
         ${CMAKE_CURRENT_SOURCE_DIR}/src/inet.c
@@ -48,14 +47,14 @@ SET(luasocket_SOCKET
         ${CMAKE_CURRENT_SOURCE_DIR}/src/auxiliar.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/options.h
         ${CMAKE_CURRENT_SOURCE_DIR}/src/options.c
-        ${luasocket_PLATFORM_SPECIFIC}
+        ${gbluasocket_PLATFORM_SPECIFIC}
         )
 
-SET(luasocket_PUBLIC_HEADERS
+SET(gbluasocket_PUBLIC_HEADERS
         ${CMAKE_CURRENT_SOURCE_DIR}/src/luasocket.h
         )
 
-SET(luasocket_RESOURCE_FILES
+SET(gbluasocket_RESOURCE_FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/src/http.lua
         ${CMAKE_CURRENT_SOURCE_DIR}/src/tp.lua
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ftp.lua
@@ -65,32 +64,33 @@ SET(luasocket_RESOURCE_FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/src/headers.lua
         )
 
-SET(luasocketcommon_RESOURCE_FILES
+SET(gbluasocketcommon_RESOURCE_FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ltn12.lua
         ${CMAKE_CURRENT_SOURCE_DIR}/src/socket.lua
         ${CMAKE_CURRENT_SOURCE_DIR}/src/mime.lua
         )
 
-ADD_LIBRARY(luasocket SHARED ${luasocket_PUBLIC_HEADERS} ${luasocket_SOCKET})
+# 改成 gbluasocket
+ADD_LIBRARY(gbluasocket SHARED ${gbluasocket_PUBLIC_HEADERS} ${gbluasocket_SOCKET})
 
-SET_TARGET_PROPERTIES(luasocket PROPERTIES
+SET_TARGET_PROPERTIES(gbluasocket PROPERTIES
         PREFIX ""
-        OUTPUT_NAME "gb_core"
+        OUTPUT_NAME "core"
         COMPILE_FLAGS "${LUASOCKET_C_FLAGS}"
         )
 
-TARGET_LINK_LIBRARIES(luasocket lua::lua)
+TARGET_LINK_LIBRARIES(gbluasocket lua::lua)
 
 IF(WIN32)
-    TARGET_LINK_LIBRARIES(luasocket ws2_32)
+    TARGET_LINK_LIBRARIES(gbluasocket ws2_32)
 ENDIF()
 
-install(TARGETS luasocket
+install(TARGETS gbluasocket
     LIBRARY DESTINATION lib
     RUNTIME DESTINATION bin
     ARCHIVE DESTINATION lib
 )
 
-install(FILES ${luasocket_PUBLIC_HEADERS} DESTINATION include/gbluasocket)
-install(FILES ${luasocket_RESOURCE_FILES} DESTINATION lua/gb/socket)
-install(FILES ${luasocketcommon_RESOURCE_FILES} DESTINATION lua/gb)
+install(FILES ${gbluasocket_PUBLIC_HEADERS} DESTINATION include/gbluasocket)
+install(FILES ${gbluasocket_RESOURCE_FILES} DESTINATION lua/gb/socket)
+install(FILES ${gbluasocketcommon_RESOURCE_FILES} DESTINATION lua/gb)
